@@ -1,0 +1,1946 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Amirreza Izadyar — Full-Stack &amp; Backend Engineer</title>
+  <meta name="description" content="Portfolio of Amirreza Izadyar — Full-Stack & Backend Engineer specializing in PHP/Laravel, Python/FastAPI, React, GDPR-compliant AI Gateways, and resilient SaaS architecture." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ================= DESIGN TOKENS ================= */
+    :root {
+      --bg-page: #f8fafc;
+      --bg-surface: rgba(255, 255, 255, 0.92);
+      --bg-surface-solid: #ffffff;
+      --bg-subtle: #f1f5f9;
+      --bg-nav: rgba(248, 250, 252, 0.9);
+      --bg-terminal: #0f172a;
+      --text-primary: #0f172a;
+      --text-secondary: #475569;
+      --text-muted: #64748b;
+      --border-color: rgba(15, 23, 42, 0.1);
+      --border-strong: rgba(15, 23, 42, 0.18);
+      --accent: #0284c7;
+      --accent-hover: #0369a1;
+      --accent-soft: rgba(2, 132, 199, 0.12);
+      --indigo: #4f46e5;
+      --emerald: #059669;
+      --emerald-soft: rgba(5, 150, 105, 0.12);
+      --amber: #d97706;
+      --grid-line: rgba(15, 23, 42, 0.04);
+      --shadow-sm: 0 4px 16px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 12px 32px rgba(15, 23, 42, 0.08);
+      --nav-height: 72px;
+      --radius-sm: 8px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+      --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+
+    html[data-theme="dark"] {
+      --bg-page: #070b14;
+      --bg-surface: rgba(15, 23, 42, 0.8);
+      --bg-surface-solid: #0f172a;
+      --bg-subtle: rgba(30, 41, 59, 0.65);
+      --bg-nav: rgba(7, 11, 20, 0.88);
+      --bg-terminal: #0b1120;
+      --text-primary: #f8fafc;
+      --text-secondary: #cbd5e1;
+      --text-muted: #94a3b8;
+      --border-color: rgba(148, 163, 184, 0.15);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --accent: #38bdf8;
+      --accent-hover: #0ea5e9;
+      --accent-soft: rgba(56, 189, 248, 0.14);
+      --indigo: #818cf8;
+      --emerald: #34d399;
+      --emerald-soft: rgba(52, 211, 153, 0.14);
+      --amber: #fbbf24;
+      --grid-line: rgba(148, 163, 184, 0.045);
+      --shadow-sm: 0 4px 20px rgba(0, 0, 0, 0.25);
+      --shadow-md: 0 16px 40px rgba(0, 0, 0, 0.4);
+    }
+
+    /* ================= RESET & BASE ================= */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 84px;
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-page);
+      color: var(--text-primary);
+      min-height: 100vh;
+      overflow-x: clip;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font-family: inherit;
+      cursor: pointer;
+      border: none;
+      background: none;
+      color: inherit;
+    }
+
+    /* Subtle Ambient Background */
+    .bg-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      pointer-events: none;
+      background-image:
+        linear-gradient(to right, var(--grid-line) 1px, transparent 1px),
+        linear-gradient(to bottom, var(--grid-line) 1px, transparent 1px);
+      background-size: 44px 44px;
+    }
+
+    .bg-glow-1, .bg-glow-2 {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.45;
+    }
+
+    .bg-glow-1 {
+      top: -120px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(760px, 90vw);
+      height: 360px;
+      background: radial-gradient(circle, rgba(56, 189, 248, 0.22), transparent 70%);
+    }
+
+    .bg-glow-2 {
+      bottom: 10%;
+      right: -80px;
+      width: 360px;
+      height: 360px;
+      background: radial-gradient(circle, rgba(99, 102, 241, 0.18), transparent 70%);
+    }
+
+    /* ================= LAYOUT HELPERS ================= */
+    .container {
+      width: 100%;
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    section {
+      padding: 72px 0;
+      border-top: 1px solid var(--border-color);
+    }
+
+    section:first-of-type {
+      border-top: none;
+    }
+
+    .section-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .section-title {
+      font-size: clamp(1.75rem, 3vw, 2.35rem);
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      color: var(--text-primary);
+      line-height: 1.2;
+    }
+
+    .section-subtitle {
+      margin-top: 10px;
+      color: var(--text-secondary);
+      max-width: 660px;
+      font-size: 1rem;
+    }
+
+    .card {
+      background: var(--bg-surface);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+      transition: border-color 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .card:hover {
+      border-color: var(--border-strong);
+    }
+
+    /* ================= FIXED TOP NAVBAR ================= */
+    .site-header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 1000;
+      height: var(--nav-height);
+      background: var(--bg-nav);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border-color);
+      transition: box-shadow 0.2s ease, background-color 0.2s ease;
+    }
+
+    .site-header.scrolled {
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.18);
+    }
+
+    .nav-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 1.1rem;
+      letter-spacing: -0.02em;
+      color: var(--text-primary);
+      min-height: 44px;
+    }
+
+    .brand-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--emerald);
+      box-shadow: 0 0 0 4px var(--emerald-soft);
+    }
+
+    .brand span.accent {
+      color: var(--accent);
+    }
+
+    .nav-links {
+      display: none;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .nav-link {
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--text-secondary);
+      transition: color 0.18s ease, background-color 0.18s ease;
+    }
+
+    .nav-link:hover {
+      color: var(--text-primary);
+      background: var(--bg-subtle);
+    }
+
+    .nav-link.active {
+      color: var(--accent);
+      background: var(--accent-soft);
+      font-weight: 600;
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-btn {
+      width: 42px;
+      height: 42px;
+      border-radius: 11px;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--text-primary);
+      transition: border-color 0.2s ease, background-color 0.2s ease;
+    }
+
+    .icon-btn:hover {
+      border-color: var(--accent);
+    }
+
+    .icon-btn svg {
+      width: 19px;
+      height: 19px;
+    }
+
+    .nav-github-btn {
+      display: none;
+      align-items: center;
+      gap: 8px;
+      padding: 0 15px;
+      height: 42px;
+      border-radius: 11px;
+      background: var(--text-primary);
+      color: var(--bg-page);
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: opacity 0.2s ease;
+    }
+
+    .nav-github-btn:hover {
+      opacity: 0.88;
+    }
+
+    .nav-github-btn svg {
+      width: 16px;
+      height: 16px;
+    }
+
+    /* Mobile Drawer */
+    .mobile-drawer {
+      position: fixed;
+      top: var(--nav-height);
+      left: 0;
+      right: 0;
+      z-index: 999;
+      background: var(--bg-surface-solid);
+      border-bottom: 1px solid var(--border-color);
+      box-shadow: var(--shadow-md);
+      padding: 14px 20px 20px;
+      display: none;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .mobile-drawer.open {
+      display: flex;
+    }
+
+    .mobile-drawer .nav-link {
+      padding: 12px 14px;
+      font-size: 0.98rem;
+      display: block;
+    }
+
+    /* ================= BUTTONS ================= */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 0 16px;
+      min-height: 42px;
+      border-radius: 11px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+
+    .btn svg {
+      width: 16px;
+      height: 16px;
+      flex-shrink: 0;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #04101d;
+      box-shadow: 0 6px 20px rgba(56, 189, 248, 0.25);
+    }
+
+    html[data-theme="light"] .btn-primary {
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-hover);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .btn-solid {
+      background: var(--text-primary);
+      color: var(--bg-page);
+    }
+
+    .btn-solid:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .btn-sm {
+      min-height: 36px;
+      padding: 0 12px;
+      font-size: 0.8rem;
+      border-radius: 9px;
+    }
+
+    /* ================= HERO SECTION ================= */
+    #hero {
+      padding-top: calc(var(--nav-height) + 48px);
+      padding-bottom: 72px;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .availability-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 14px;
+      border-radius: 999px;
+      background: var(--emerald-soft);
+      border: 1px solid rgba(52, 211, 153, 0.3);
+      color: var(--emerald);
+      font-size: 0.82rem;
+      font-weight: 600;
+      margin-bottom: 20px;
+    }
+
+    .availability-pill::before {
+      content: "";
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--emerald);
+    }
+
+    .hero-name {
+      font-size: clamp(2.4rem, 5.5vw, 3.8rem);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      line-height: 1.08;
+      margin-bottom: 12px;
+    }
+
+    .hero-role {
+      font-size: clamp(1.05rem, 2.2vw, 1.3rem);
+      font-weight: 600;
+      color: var(--accent);
+      line-height: 1.4;
+      margin-bottom: 18px;
+    }
+
+    .hero-summary {
+      font-size: 1.02rem;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+
+    .hero-ctas {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    /* Hero Terminal Card */
+    .terminal-card {
+      background: var(--bg-terminal);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.22);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-md);
+    }
+
+    .terminal-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      background: rgba(15, 23, 42, 0.95);
+      border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .terminal-dots {
+      display: flex;
+      gap: 7px;
+    }
+
+    .terminal-dots span {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+    }
+
+    .terminal-dots span:nth-child(1) { background: #f43f5e; }
+    .terminal-dots span:nth-child(2) { background: #fbbf24; }
+    .terminal-dots span:nth-child(3) { background: #10b981; }
+
+    .terminal-title {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: #94a3b8;
+    }
+
+    .terminal-live {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      color: #34d399;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .terminal-live::before {
+      content: "";
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: #34d399;
+    }
+
+    .terminal-body {
+      padding: 20px;
+      font-family: var(--font-mono);
+      font-size: 0.82rem;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .terminal-cmd {
+      color: #94a3b8;
+    }
+
+    .terminal-cmd span {
+      color: #38bdf8;
+    }
+
+    .terminal-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid rgba(148, 163, 184, 0.12);
+    }
+
+    .terminal-key { color: #94a3b8; }
+    .terminal-val-green { color: #34d399; font-weight: 600; }
+    .terminal-val-cyan { color: #38bdf8; font-weight: 600; }
+    .terminal-val-indigo { color: #a5b4fc; font-weight: 600; }
+
+    .terminal-footer {
+      padding-top: 10px;
+      border-top: 1px solid rgba(148, 163, 184, 0.14);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.74rem;
+      color: #94a3b8;
+    }
+
+    .terminal-footer a {
+      color: #38bdf8;
+    }
+
+    .terminal-footer a:hover {
+      text-decoration: underline;
+    }
+
+    /* ================= PROJECTS SECTION ================= */
+    .projects-header {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .filter-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .filter-btn {
+      padding: 0 16px;
+      min-height: 40px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      border: 1px solid var(--border-color);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      transition: all 0.2s ease;
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent);
+      color: var(--text-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #04101d;
+    }
+
+    html[data-theme="light"] .filter-btn.active {
+      color: #ffffff;
+    }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 22px;
+      align-items: stretch;
+    }
+
+    .project-card {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .project-card.flagship {
+      padding: 28px;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .project-card.is-hidden {
+      display: none;
+    }
+
+    .project-top-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+
+    .flagship-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.75rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .project-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      line-height: 1.32;
+      margin-bottom: 10px;
+    }
+
+    .project-card.flagship .project-title {
+      font-size: 1.5rem;
+    }
+
+    .project-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.58;
+      margin-bottom: 16px;
+    }
+
+    .highlights-list {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px 20px;
+      margin-bottom: 18px;
+    }
+
+    .highlights-list li {
+      position: relative;
+      padding-left: 18px;
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+    }
+
+    .highlights-list li::before {
+      content: "▹";
+      position: absolute;
+      left: 0;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .highlights-list strong {
+      color: var(--text-primary);
+    }
+
+    .badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .tech-badge {
+      padding: 4px 9px;
+      border-radius: 7px;
+      font-size: 0.72rem;
+      font-weight: 500;
+      font-family: var(--font-mono);
+      background: var(--bg-subtle);
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+    }
+
+    /* Grouped bottom area inside SaaS cards for clean vertical alignment */
+    .card-bottom {
+      margin-top: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Uniform Compact Demo Accounts Panel */
+    .demo-box {
+      padding: 12px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .demo-box-header {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+    }
+
+    .demo-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--bg-surface-solid);
+      border: 1px solid var(--border-color);
+    }
+
+    .demo-row-info {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .role-pill {
+      flex-shrink: 0;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-family: var(--font-mono);
+      font-size: 0.66rem;
+      font-weight: 700;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .demo-email {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-primary);
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .demo-copy-group {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+      flex-shrink: 0;
+    }
+
+    .copy-pill {
+      padding: 4px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      color: var(--text-primary);
+      white-space: nowrap;
+      transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+    }
+
+    .copy-pill:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .demo-info-row {
+      padding: 7px 9px;
+      border-radius: 9px;
+      background: var(--bg-surface-solid);
+      border: 1px dashed var(--border-strong);
+      font-size: 0.74rem;
+      color: var(--text-secondary);
+      line-height: 1.4;
+    }
+
+    .demo-info-row strong {
+      color: var(--text-primary);
+    }
+
+    .project-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .project-card:not(.flagship):not(.crm-wide) .project-actions .btn {
+      flex: 1;
+      min-width: 120px;
+    }
+
+    /* Horizontal 2-column layout for Simple CRM on desktop */
+    .crm-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .crm-left, .crm-right {
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* ================= ARCHITECTURE SHOWCASE ================= */
+    .arch-wrapper {
+      margin-top: 28px;
+      padding: 26px;
+    }
+
+    .arch-flow {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .arch-node {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .arch-node:hover,
+    .arch-node.active {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+      transform: translateY(-2px);
+    }
+
+    .arch-node-step {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      color: var(--accent);
+      font-weight: 700;
+    }
+
+    .arch-node-label {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .arch-arrow {
+      text-align: center;
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 0.9rem;
+      user-select: none;
+    }
+
+    .arch-detail-box {
+      padding: 18px 20px;
+      border-radius: 14px;
+      background: var(--bg-terminal);
+      color: #e2e8f0;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+
+    .arch-detail-title {
+      font-family: var(--font-mono);
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: #38bdf8;
+      margin-bottom: 6px;
+    }
+
+    .arch-detail-text {
+      font-size: 0.9rem;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    /* ================= SKILLS SECTION ================= */
+    .skills-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .skill-card {
+      padding: 24px;
+    }
+
+    .skill-card-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .skill-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+    }
+
+    /* ================= EDUCATION & LANGUAGES ================= */
+    .edu-grid {
+      margin-top: 28px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .edu-card {
+      padding: 24px;
+    }
+
+    .edu-tag {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--accent);
+      margin-bottom: 8px;
+    }
+
+    .edu-degree {
+      font-size: 1.05rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .edu-school {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .lang-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    .lang-list strong {
+      color: var(--text-primary);
+    }
+
+    /* ================= CONTACT & FOOTER ================= */
+    .contact-panel {
+      padding: 32px 24px;
+      border-color: rgba(56, 189, 248, 0.25);
+    }
+
+    .contact-grid {
+      margin-top: 26px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .contact-item {
+      padding: 18px;
+      border-radius: 14px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-color);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.2s ease;
+    }
+
+    .contact-item:hover {
+      border-color: var(--accent);
+    }
+
+    .contact-label {
+      font-family: var(--font-mono);
+      font-size: 0.74rem;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .contact-value {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      word-break: break-word;
+    }
+
+    .contact-action {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--accent);
+    }
+
+    .site-footer {
+      border-top: 1px solid var(--border-color);
+      padding: 28px 0 36px;
+    }
+
+    .footer-inner {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      text-align: center;
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    /* ================= TOAST ================= */
+    .toast {
+      position: fixed;
+      bottom: 22px;
+      right: 22px;
+      z-index: 1200;
+      padding: 12px 18px;
+      border-radius: 12px;
+      background: #0f172a;
+      color: #f8fafc;
+      border: 1px solid rgba(52, 211, 153, 0.45);
+      box-shadow: var(--shadow-md);
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(18px);
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ================= RESPONSIVE BREAKPOINTS ================= */
+    @media (min-width: 640px) {
+      .contact-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .footer-inner {
+        flex-direction: row;
+        text-align: left;
+      }
+    }
+
+    @media (min-width: 768px) {
+      .nav-links {
+        display: flex;
+      }
+      .nav-github-btn {
+        display: inline-flex;
+      }
+      .mobile-menu-btn {
+        display: none;
+      }
+      .projects-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+      .skills-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .edu-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+      .contact-panel {
+        padding: 40px;
+      }
+      .highlights-list.two-col {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .hero-grid {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 48px;
+      }
+      .projects-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .project-card.flagship,
+      .project-card.crm-wide {
+        grid-column: span 2;
+      }
+      .crm-layout {
+        grid-template-columns: 1.3fr 0.7fr;
+        gap: 28px;
+      }
+      .crm-left .project-actions {
+        max-width: 360px;
+      }
+      .contact-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+      .arch-flow {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 12px;
+      }
+      .arch-arrow {
+        display: none;
+      }
+      .arch-node {
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: flex-start;
+        gap: 6px;
+        min-height: 82px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="bg-backdrop" aria-hidden="true">
+    <div class="bg-glow-1"></div>
+    <div class="bg-glow-2"></div>
+  </div>
+
+  <!-- ================= FIXED TOP NAVIGATION BAR ================= -->
+  <header class="site-header" id="site-header">
+    <div class="container nav-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-dot" aria-hidden="true"></span>
+        <span>Amirreza<span class="accent">.dev</span></span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary Navigation">
+        <a href="#hero" class="nav-link active" data-section="hero">Overview</a>
+        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+        <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+        <a href="#education" class="nav-link" data-section="education">Education</a>
+        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button id="theme-toggle" class="icon-btn" type="button" aria-label="Toggle dark and light theme" title="Toggle theme">
+          <svg id="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"></path>
+          </svg>
+          <svg id="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"></path>
+          </svg>
+        </button>
+
+        <a href="https://github.com/izadyar-amirreza" target="_blank" rel="noopener noreferrer" class="nav-github-btn">
+          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+            <path fill-rule="evenodd" clip-rule="evenodd" d="M12 2C6.477 2 2 6.484 2 12.017c0 4.425 2.865 8.18 6.839 9.504.5.092.682-.217.682-.483 0-.237-.008-.868-.013-1.703-2.782.605-3.369-1.343-3.369-1.343-.454-1.158-1.11-1.466-1.11-1.466-.908-.62.069-.608.069-.608 1.003.07 1.53 1.032 1.53 1.032.892 1.53 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.113-4.555-4.951 0-1.093.39-1.988 1.029-2.688-.103-.253-.446-1.272.098-2.65 0 0 .84-.27 2.75 1.026A9.564 9.564 0 0112 6.844c.85.004 1.705.115 2.504.337 1.909-1.296 2.747-1.027 2.747-1.027.546 1.379.202 2.398.1 2.651.64.7 1.028 1.595 1.028 2.688 0 3.848-2.339 4.695-4.566 4.943.359.309.678.92.678 1.855 0 1.338-.012 2.419-.012 2.747 0 .268.18.58.688.482A10.019 10.019 0 0022 12.017C22 6.484 17.522 2 12 2z" />
+          </svg>
+          <span>GitHub</span>
+        </a>
+
+        <button id="mobile-menu-btn" class="icon-btn mobile-menu-btn" type="button" aria-label="Toggle mobile navigation" aria-expanded="false">
+          <svg id="menu-open-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"></path>
+          </svg>
+          <svg id="menu-close-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="display:none;">
+            <path stroke-linecap="round" d="M6 18L18 6M6 6l12 12"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="mobile-drawer" id="mobile-drawer" aria-label="Mobile Navigation">
+    <a href="#hero" class="nav-link active" data-section="hero">Overview</a>
+    <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+    <a href="#architecture" class="nav-link" data-section="architecture">Architecture</a>
+    <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+    <a href="#education" class="nav-link" data-section="education">Education</a>
+    <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+    <a href="https://github.com/izadyar-amirreza" target="_blank" rel="noopener noreferrer" class="btn btn-solid" style="margin-top:8px;">
+      View GitHub Profile
+    </a>
+  </div>
+
+  <main class="container">
+    <!-- ================= HERO SECTION ================= -->
+    <section id="hero">
+      <div class="hero-grid">
+        <div>
+          <div class="availability-pill">Open to Remote Worldwide &amp; EU Relocation</div>
+          <h1 class="hero-name">Amirreza Izadyar</h1>
+          <p class="hero-role">Full-Stack &amp; Backend Engineer — PHP/Laravel, Python/FastAPI, React &amp; AI Infrastructure</p>
+          <p class="hero-summary">
+            Building resilient AI Proxy Gateways, GDPR/DSGVO-compliant backend systems, and enterprise-grade SaaS platforms with real-time LLMs, atomic Redis rate limiting, PostgreSQL audit chains, and production observability.
+          </p>
+
+          <div class="hero-ctas">
+            <a href="#projects" class="btn btn-primary">Explore Projects</a>
+            <a href="https://github.com/izadyar-amirreza" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">GitHub</a>
+            <a href="https://www.linkedin.com/in/amirreza-izadyar-413625266" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">LinkedIn</a>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy="izadyaramirreza0@gmail.com" data-label="Email copied to clipboard!">
+              Copy Email
+            </button>
+          </div>
+        </div>
+
+        <!-- AegisGate Status Terminal -->
+        <div class="terminal-card" aria-label="AegisGate System Summary">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">aegisgate-gateway — v1.0</span>
+            <span class="terminal-live">ONLINE</span>
+          </div>
+          <div class="terminal-body">
+            <div class="terminal-cmd"><span>$</span> aegisgate verify --all</div>
+            <div class="terminal-row">
+              <span class="terminal-key">CI Pipeline</span>
+              <span class="terminal-val-green">18/18 Tests Passing</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-key">PII Shield</span>
+              <span class="terminal-val-cyan">GDPR / DSGVO Active</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-key">Rate Limiter</span>
+              <span class="terminal-val-indigo">Redis Lua Atomic</span>
+            </div>
+            <div class="terminal-row">
+              <span class="terminal-key">Audit Ledger</span>
+              <span class="terminal-val-green">SHA-256 Verified</span>
+            </div>
+            <div class="terminal-footer">
+              <span>GET /metrics → Prometheus</span>
+              <a href="https://github.com/izadyar-amirreza/aegisgate" target="_blank" rel="noopener noreferrer">Inspect Repo →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS SECTION ================= -->
+    <section id="projects">
+      <div class="projects-header">
+        <div>
+          <div class="section-eyebrow">Selected Engineering Work</div>
+          <h2 class="section-title">Featured Projects</h2>
+        </div>
+
+        <div class="filter-group" role="group" aria-label="Filter projects">
+          <button type="button" class="filter-btn active" data-filter="all">All (4)</button>
+          <button type="button" class="filter-btn" data-filter="ai">AI &amp; Gateways</button>
+          <button type="button" class="filter-btn" data-filter="fullstack">Full-Stack SaaS</button>
+          <button type="button" class="filter-btn" data-filter="backend">Backend</button>
+        </div>
+      </div>
+
+      <div class="projects-grid">
+        <!-- PROJECT 1: AEGISGATE (FLAGSHIP FULL-WIDTH) -->
+        <article class="card project-card flagship" data-categories="ai backend">
+          <div>
+            <div class="project-top-meta">
+              <span class="flagship-badge">★ Flagship Project</span>
+              <span class="tech-badge">Backend API Proxy · OpenAI-Compatible</span>
+            </div>
+            <h3 class="project-title">AegisGate — Enterprise AI Proxy Gateway (GDPR/DSGVO &amp; FinOps)</h3>
+            <p class="project-desc">
+              Asynchronous OpenAI-compatible LLM proxy gateway supporting JSON and SSE streaming with GDPR/DSGVO PII redaction, multi-tenant traffic governance, upstream resilience, and tamper-evident FinOps auditing.
+            </p>
+            <ul class="highlights-list two-col">
+              <li><strong>GDPR/DSGVO PII Shield:</strong> Validates German IBAN (Mod-97), Steuer-ID (ISO 7064), and Luhn cards; encrypts mappings in a short-TTL Redis Fernet vault with live split-chunk SSE rehydration.</li>
+              <li><strong>Atomic Rate Limiting &amp; Resilience:</strong> Per-tenant sliding-window Redis Lua script + 3-state upstream Circuit Breaker (CLOSED/OPEN/HALF_OPEN) isolating 5xx/network outages.</li>
+              <li><strong>Tamper-Evident FinOps Ledger:</strong> Exact Decimal cost calculation (NUMERIC(18,8)) and SHA-256 hash-chained PostgreSQL audit ledger serialized via pg_advisory_xact_lock.</li>
+              <li><strong>Production Observability &amp; CI:</strong> Zero-PII structured JSON logs, Prometheus /metrics, Docker Compose orchestration, and GitHub Actions CI (Ruff, strict Mypy, Pytest).</li>
+            </ul>
+            <div class="badge-row">
+              <span class="tech-badge">Python 3.12</span>
+              <span class="tech-badge">FastAPI</span>
+              <span class="tech-badge">Redis</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Docker</span>
+              <span class="tech-badge">Prometheus</span>
+              <span class="tech-badge">GitHub Actions</span>
+            </div>
+          </div>
+
+          <div class="project-actions">
+            <a href="https://github.com/izadyar-amirreza/aegisgate" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+              View Code &amp; ADRs
+            </a>
+            <button type="button" class="btn btn-secondary copy-btn" data-copy="docker compose up --build -d" data-label="Copied: docker compose up --build -d">
+              Copy: docker compose up --build -d
+            </button>
+          </div>
+        </article>
+
+        <!-- PROJECT 2: AGENTICFLOW (ROW 2 LEFT) -->
+        <article class="card project-card" data-categories="ai fullstack">
+          <div>
+            <h3 class="project-title">AgenticFlow — Autonomous AI Support Agent &amp; Ticketing Platform</h3>
+            <p class="project-desc">
+              Modern monolith SPA customer support and ticketing platform with dark-mode Glassmorphism UI, autonomous Groq LLM replies, live WebSocket human-takeover, strict Admin/Customer RBAC, and Base64 resilient media storage in PostgreSQL.
+            </p>
+            <div class="badge-row">
+              <span class="tech-badge">Laravel 11</span>
+              <span class="tech-badge">React 18</span>
+              <span class="tech-badge">Inertia.js</span>
+              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">Groq LLM</span>
+              <span class="tech-badge">PostgreSQL</span>
+              <span class="tech-badge">Docker</span>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="demo-box">
+              <div class="demo-box-header">Demo Accounts</div>
+              <div class="demo-row">
+                <div class="demo-row-info">
+                  <span class="role-pill">Customer</span>
+                  <span class="demo-email" title="user@demo.com">user@demo.com</span>
+                </div>
+                <div class="demo-copy-group">
+                  <button type="button" class="copy-pill copy-btn" data-copy="user@demo.com" data-label="Customer email copied!">Email</button>
+                  <button type="button" class="copy-pill copy-btn" data-copy="password123" data-label="Customer password copied!">Pass</button>
+                </div>
+              </div>
+              <div class="demo-row">
+                <div class="demo-row-info">
+                  <span class="role-pill">Admin</span>
+                  <span class="demo-email" title="admin@demo.com">admin@demo.com</span>
+                </div>
+                <div class="demo-copy-group">
+                  <button type="button" class="copy-pill copy-btn" data-copy="admin@demo.com" data-label="Admin email copied!">Email</button>
+                  <button type="button" class="copy-pill copy-btn" data-copy="password123" data-label="Admin password copied!">Pass</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://agentflow-ai-px0s.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/izadyar-amirreza/agenticflow-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                GitHub Repo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 3: SUPPORTFLOW AI (ROW 2 RIGHT) -->
+        <article class="card project-card" data-categories="ai fullstack">
+          <div>
+            <h3 class="project-title">SupportFlow AI — Enterprise AI Helpdesk &amp; RAG Platform</h3>
+            <p class="project-desc">
+              Multi-tenant helpdesk SaaS with 1-click AI Summary &amp; RAG Suggested Replies, autonomous sentiment triage (ANGRY/URGENT), async background queues for zero UI blocking, workspace switching, and RBAC.
+            </p>
+            <div class="badge-row">
+              <span class="tech-badge">Laravel 11</span>
+              <span class="tech-badge">React 18</span>
+              <span class="tech-badge">Inertia.js</span>
+              <span class="tech-badge">Tailwind CSS</span>
+              <span class="tech-badge">Groq API (Llama 3.1)</span>
+              <span class="tech-badge">PostgreSQL</span>
+            </div>
+          </div>
+
+          <div class="card-bottom">
+            <div class="demo-box">
+              <div class="demo-box-header">Demo Account</div>
+              <div class="demo-row">
+                <div class="demo-row-info">
+                  <span class="role-pill">Demo</span>
+                  <span class="demo-email" title="demo@supportflow.ai">demo@supportflow.ai</span>
+                </div>
+                <div class="demo-copy-group">
+                  <button type="button" class="copy-pill copy-btn" data-copy="demo@supportflow.ai" data-label="Demo email copied!">Email</button>
+                  <button type="button" class="copy-pill copy-btn" data-copy="demo123456" data-label="Demo password copied!">Pass</button>
+                </div>
+              </div>
+              <div class="demo-info-row">
+                <strong>Full workspace access</strong> · RAG Co-Pilot &amp; AI Triage enabled
+              </div>
+            </div>
+
+            <div class="project-actions">
+              <a href="https://supportflow-ai-vfqy.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                Live Demo ↗
+              </a>
+              <a href="https://github.com/izadyar-amirreza/supportflow-ai" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                GitHub Repo
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <!-- PROJECT 4: SIMPLE CRM (ROW 3 FULL-WIDTH 2-COLUMN HORIZONTAL CARD) -->
+        <article class="card project-card crm-wide" data-categories="fullstack">
+          <div class="crm-layout">
+            <div class="crm-left">
+              <h3 class="project-title">Simple CRM — Full-Stack CRM Web App</h3>
+              <p class="project-desc">
+                Full-stack CRM web application for managing customers, leads, tasks, and granular Admin/Sales role views with dynamic search/filtering, activity audit logging, soft-delete trash/restore pipelines, and containerized deployment.
+              </p>
+              <div class="badge-row">
+                <span class="tech-badge">PHP 8.3</span>
+                <span class="tech-badge">Laravel</span>
+                <span class="tech-badge">Tailwind CSS</span>
+                <span class="tech-badge">Vite</span>
+                <span class="tech-badge">SQLite</span>
+                <span class="tech-badge">Docker</span>
+                <span class="tech-badge">Render</span>
+              </div>
+              <div class="project-actions">
+                <a href="https://simple-crm-9uup.onrender.com" target="_blank" rel="noopener noreferrer" class="btn btn-solid">
+                  Live Demo ↗
+                </a>
+                <a href="https://github.com/izadyar-amirreza/simple-crm" target="_blank" rel="noopener noreferrer" class="btn btn-secondary">
+                  GitHub Repo
+                </a>
+              </div>
+            </div>
+
+            <div class="crm-right">
+              <div class="demo-box">
+                <div class="demo-box-header">Demo Accounts</div>
+                <div class="demo-row">
+                  <div class="demo-row-info">
+                    <span class="role-pill">Admin</span>
+                    <span class="demo-email" title="admin@example.com">admin@example.com</span>
+                  </div>
+                  <div class="demo-copy-group">
+                    <button type="button" class="copy-pill copy-btn" data-copy="admin@example.com" data-label="Admin email copied!">Email</button>
+                    <button type="button" class="copy-pill copy-btn" data-copy="Admin@123456" data-label="Admin password copied!">Pass</button>
+                  </div>
+                </div>
+                <div class="demo-row">
+                  <div class="demo-row-info">
+                    <span class="role-pill">Sales</span>
+                    <span class="demo-email" title="sales@example.com">sales@example.com</span>
+                  </div>
+                  <div class="demo-copy-group">
+                    <button type="button" class="copy-pill copy-btn" data-copy="sales@example.com" data-label="Sales email copied!">Email</button>
+                    <button type="button" class="copy-pill copy-btn" data-copy="Sales@123456" data-label="Sales password copied!">Pass</button>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================= AEGISGATE ARCHITECTURE SHOWCASE ================= -->
+    <section id="architecture">
+      <div class="section-eyebrow">System Design</div>
+      <h2 class="section-title">AegisGate Request Pipeline</h2>
+      <p class="section-subtitle">
+        Click or hover any stage below to inspect how AegisGate enforces GDPR compliance, multi-tenant resilience, and tamper-evident FinOps auditing on every LLM request.
+      </p>
+
+      <div class="card arch-wrapper">
+        <div class="arch-flow" id="arch-flow" role="tablist" aria-label="AegisGate Pipeline Stages">
+          <button type="button" class="arch-node active" data-step="0" role="tab" aria-selected="true">
+            <span class="arch-node-step">01 · INGRESS</span>
+            <span class="arch-node-label">FastAPI Gateway</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="1" role="tab" aria-selected="false">
+            <span class="arch-node-step">02 · QUOTA</span>
+            <span class="arch-node-label">Redis Lua Rate Limiter</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="2" role="tab" aria-selected="false">
+            <span class="arch-node-step">03 · RESILIENCE</span>
+            <span class="arch-node-label">Upstream Circuit Breaker</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="3" role="tab" aria-selected="false">
+            <span class="arch-node-step">04 · PRIVACY</span>
+            <span class="arch-node-label">GDPR PII Shield + Fernet Vault</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="4" role="tab" aria-selected="false">
+            <span class="arch-node-step">05 · DISPATCH</span>
+            <span class="arch-node-label">Async HTTPX Pool → LLM</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="5" role="tab" aria-selected="false">
+            <span class="arch-node-step">06 · STREAMING</span>
+            <span class="arch-node-label">StreamRehydrator (SSE)</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="6" role="tab" aria-selected="false">
+            <span class="arch-node-step">07 · FINOPS</span>
+            <span class="arch-node-label">PostgreSQL SHA-256 Ledger</span>
+          </button>
+          <div class="arch-arrow" aria-hidden="true">↓</div>
+
+          <button type="button" class="arch-node" data-step="7" role="tab" aria-selected="false">
+            <span class="arch-node-step">08 · METRICS</span>
+            <span class="arch-node-label">Prometheus /metrics &amp; JSON Logs</span>
+          </button>
+        </div>
+
+        <div class="arch-detail-box" id="arch-detail-box" aria-live="polite">
+          <div class="arch-detail-title" id="arch-detail-title">01 · Ingress — FastAPI Async Gateway</div>
+          <p class="arch-detail-text" id="arch-detail-text">
+            Accepts OpenAI-compatible POST /v1/chat/completions requests (JSON &amp; SSE streaming), assigns a unique X-AegisGate-Request-Id correlation header, and extracts tenant identity via X-Tenant-Id.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= TECHNICAL SKILLS SECTION ================= -->
+    <section id="skills">
+      <div class="section-eyebrow">Core Stack</div>
+      <h2 class="section-title">Technical Skills &amp; Architecture</h2>
+
+      <div class="skills-grid">
+        <div class="card skill-card">
+          <h3 class="skill-card-title"><span class="skill-dot" style="background:var(--accent);"></span>Backend Engineering</h3>
+          <div class="badge-row" style="margin-bottom:0;">
+            <span class="tech-badge">Python 3.12</span>
+            <span class="tech-badge">FastAPI</span>
+            <span class="tech-badge">Asyncio</span>
+            <span class="tech-badge">HTTPX</span>
+            <span class="tech-badge">Pydantic</span>
+            <span class="tech-badge">PHP 8.3</span>
+            <span class="tech-badge">Laravel 11</span>
+            <span class="tech-badge">Service Containers</span>
+            <span class="tech-badge">Async Queues/Jobs</span>
+            <span class="tech-badge">RESTful APIs</span>
+            <span class="tech-badge">RBAC</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3 class="skill-card-title"><span class="skill-dot" style="background:var(--emerald);"></span>AI Infrastructure &amp; APIs</h3>
+          <div class="badge-row" style="margin-bottom:0;">
+            <span class="tech-badge">AI Proxy Gateways</span>
+            <span class="tech-badge">GDPR/DSGVO PII Redaction</span>
+            <span class="tech-badge">Fernet Encryption</span>
+            <span class="tech-badge">OpenAI SSE Streaming</span>
+            <span class="tech-badge">Groq Cloud API</span>
+            <span class="tech-badge">Llama 3.1</span>
+            <span class="tech-badge">Prompt Engineering</span>
+            <span class="tech-badge">RAG Workflows</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3 class="skill-card-title"><span class="skill-dot" style="background:var(--indigo);"></span>Frontend UI/UX</h3>
+          <div class="badge-row" style="margin-bottom:0;">
+            <span class="tech-badge">React 18</span>
+            <span class="tech-badge">Inertia.js</span>
+            <span class="tech-badge">Tailwind CSS</span>
+            <span class="tech-badge">Vite</span>
+            <span class="tech-badge">HTML5</span>
+            <span class="tech-badge">CSS3</span>
+            <span class="tech-badge">JavaScript (ES6+)</span>
+            <span class="tech-badge">Monolith SPA Architecture</span>
+            <span class="tech-badge">Responsive Dark UI</span>
+          </div>
+        </div>
+
+        <div class="card skill-card">
+          <h3 class="skill-card-title"><span class="skill-dot" style="background:var(--amber);"></span>Databases, Caching, Observability &amp; DevOps</h3>
+          <div class="badge-row" style="margin-bottom:0;">
+            <span class="tech-badge">PostgreSQL (psycopg 3)</span>
+            <span class="tech-badge">Redis (Lua Scripting)</span>
+            <span class="tech-badge">MySQL</span>
+            <span class="tech-badge">SQLite</span>
+            <span class="tech-badge">Prometheus</span>
+            <span class="tech-badge">Structured JSON Logs</span>
+            <span class="tech-badge">Docker &amp; Compose</span>
+            <span class="tech-badge">Render Cloud</span>
+            <span class="tech-badge">GitHub Actions CI</span>
+            <span class="tech-badge">Ruff · Mypy · Pytest</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= EDUCATION & LANGUAGES ================= -->
+    <section id="education">
+      <div class="section-eyebrow">Background</div>
+      <h2 class="section-title">Education &amp; Languages</h2>
+
+      <div class="edu-grid">
+        <div class="card edu-card">
+          <div class="edu-tag">BACHELOR'S DEGREE</div>
+          <h3 class="edu-degree">Software Engineering Technology</h3>
+          <p class="edu-school">Islamic Azad University</p>
+        </div>
+
+        <div class="card edu-card">
+          <div class="edu-tag">ASSOCIATE'S DEGREE</div>
+          <h3 class="edu-degree">Computer Engineering</h3>
+          <p class="edu-school">Islamic Azad University</p>
+        </div>
+
+        <div class="card edu-card">
+          <div class="edu-tag">LANGUAGES &amp; LOCATION</div>
+          <ul class="lang-list">
+            <li><strong>Persian:</strong> Native</li>
+            <li><strong>English:</strong> Working proficiency — Technical &amp; remote teams</li>
+            <li><strong>Location:</strong> Iran (Remote / EU Relocation)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT SECTION ================= -->
+    <section id="contact">
+      <div class="card contact-panel">
+        <div class="section-eyebrow">Get In Touch</div>
+        <h2 class="section-title">Let's Build Something Resilient</h2>
+        <p class="section-subtitle">
+          Available for Full-Stack (Laravel/React), Backend (Python/FastAPI), and AI Infrastructure roles — Remote Worldwide or EU Relocation.
+        </p>
+
+        <div class="contact-grid">
+          <div class="contact-item">
+            <div>
+              <div class="contact-label">EMAIL</div>
+              <a href="mailto:izadyaramirreza0@gmail.com" class="contact-value">izadyaramirreza0@gmail.com</a>
+            </div>
+            <button type="button" class="btn btn-secondary btn-sm copy-btn" data-copy="izadyaramirreza0@gmail.com" data-label="Email copied to clipboard!">
+              Copy Email
+            </button>
+          </div>
+
+          <a href="tel:+989301108902" class="contact-item">
+            <div>
+              <div class="contact-label">PHONE</div>
+              <div class="contact-value">+98 930 110 8902</div>
+            </div>
+            <span class="contact-action">Call / Message →</span>
+          </a>
+
+          <a href="https://github.com/izadyar-amirreza" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div>
+              <div class="contact-label">GITHUB</div>
+              <div class="contact-value">github.com/izadyar-amirreza</div>
+            </div>
+            <span class="contact-action">View Repositories →</span>
+          </a>
+
+          <a href="https://www.linkedin.com/in/amirreza-izadyar-413625266" target="_blank" rel="noopener noreferrer" class="contact-item">
+            <div>
+              <div class="contact-label">LINKEDIN</div>
+              <div class="contact-value">Amirreza Izadyar</div>
+            </div>
+            <span class="contact-action">Connect on LinkedIn →</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <p>© 2026 Amirreza Izadyar. Engineered for speed, clarity, and resilience.</p>
+      <a href="#hero" class="btn btn-secondary btn-sm">Back to Top ↑</a>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast" role="status" aria-live="polite">
+    <span style="color:#34d399;">✓</span>
+    <span id="toast-msg">Copied to clipboard!</span>
+  </div>
+
+  <script>
+    (function () {
+      const htmlEl = document.documentElement;
+      const header = document.getElementById('site-header');
+      const themeToggle = document.getElementById('theme-toggle');
+      const iconSun = document.getElementById('icon-sun');
+      const iconMoon = document.getElementById('icon-moon');
+      const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+      const mobileDrawer = document.getElementById('mobile-drawer');
+      const menuOpenIcon = document.getElementById('menu-open-icon');
+      const menuCloseIcon = document.getElementById('menu-close-icon');
+      const allNavLinks = document.querySelectorAll('.nav-link[data-section]');
+      const sections = Array.from(document.querySelectorAll('main section[id]'));
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const projectCards = document.querySelectorAll('.project-card');
+      const copyBtns = document.querySelectorAll('.copy-btn');
+      const toast = document.getElementById('toast');
+      const toastMsg = document.getElementById('toast-msg');
+
+      // 1. Theme Toggle with localStorage Persistence (Dark Default)
+      function applyTheme(theme) {
+        htmlEl.setAttribute('data-theme', theme);
+        iconSun.style.display = theme === 'dark' ? 'block' : 'none';
+        iconMoon.style.display = theme === 'light' ? 'block' : 'none';
+      }
+
+      try {
+        const saved = localStorage.getItem('amirreza_portfolio_theme');
+        applyTheme(saved === 'light' ? 'light' : 'dark');
+      } catch (e) {
+        applyTheme('dark');
+      }
+
+      themeToggle.addEventListener('click', () => {
+        const next = htmlEl.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+        applyTheme(next);
+        try {
+          localStorage.setItem('amirreza_portfolio_theme', next);
+        } catch (e) {}
+      });
+
+      // 2. Mobile Drawer Toggle
+      function setDrawer(open) {
+        mobileDrawer.classList.toggle('open', open);
+        menuOpenIcon.style.display = open ? 'none' : 'block';
+        menuCloseIcon.style.display = open ? 'block' : 'none';
+        mobileMenuBtn.setAttribute('aria-expanded', String(open));
+      }
+
+      mobileMenuBtn.addEventListener('click', () => {
+        setDrawer(!mobileDrawer.classList.contains('open'));
+      });
+
+      mobileDrawer.querySelectorAll('a').forEach((link) => {
+        link.addEventListener('click', () => setDrawer(false));
+      });
+
+      // 3. Scroll-Spy & Fixed Header Shadow
+      function updateScrollState() {
+        header.classList.toggle('scrolled', window.scrollY > 12);
+
+        const scrollPos = window.scrollY + 120;
+        let currentId = sections[0] ? sections[0].id : 'hero';
+
+        for (const sec of sections) {
+          if (sec.offsetTop <= scrollPos) {
+            currentId = sec.id;
+          }
+        }
+
+        if (window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 24) {
+          currentId = sections[sections.length - 1].id;
+        }
+
+        allNavLinks.forEach((link) => {
+          link.classList.toggle('active', link.getAttribute('data-section') === currentId);
+        });
+      }
+
+      window.addEventListener('scroll', updateScrollState, { passive: true });
+      updateScrollState();
+
+      // 4. Project Category Filtering
+      filterBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+          filterBtns.forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+
+          projectCards.forEach((card) => {
+            const cats = (card.getAttribute('data-categories') || '').split(' ');
+            const match = filter === 'all' || cats.includes(filter);
+            card.classList.toggle('is-hidden', !match);
+          });
+        });
+      });
+
+      // 5. Interactive AegisGate Architecture Pipeline Details
+      const archDetails = [
+        {
+          title: '01 · Ingress — FastAPI Async Gateway',
+          text: 'Accepts OpenAI-compatible POST /v1/chat/completions requests (JSON & SSE streaming), assigns a unique X-AegisGate-Request-Id correlation header, and extracts tenant identity via X-Tenant-Id.'
+        },
+        {
+          title: '02 · Quota — Atomic Redis Lua Rate Limiter',
+          text: 'Executes a single atomic sliding-window Lua script inside Redis (ZREMRANGEBYSCORE, ZCARD, ZADD, PEXPIRE) to prevent race conditions and return standard 429, X-RateLimit-*, and Retry-After headers.'
+        },
+        {
+          title: '03 · Resilience — 3-State Upstream Circuit Breaker',
+          text: 'Protects gateway workers with CLOSED → OPEN → HALF_OPEN state transitions. Trips only on upstream 5xx or network failures while ignoring client 4xx errors, recovering via a single HALF_OPEN probe.'
+        },
+        {
+          title: '04 · Privacy — GDPR/DSGVO PII Shield + Redis Fernet Vault',
+          text: 'Mathematically validates German IBANs (ISO 13616 Mod-97), German Steuer-IDs (ISO 7064 Mod 11,10), credit cards (Luhn), emails, and phone numbers, replacing them with placeholders while storing Fernet-encrypted originals in Redis with short TTLs.'
+        },
+        {
+          title: '05 · Dispatch — Shared Async HTTPX Pool → Upstream LLM',
+          text: 'Dispatches sanitized prompts over a persistent, pooled httpx.AsyncClient connection with configurable timeouts to any OpenAI-compatible upstream provider.'
+        },
+        {
+          title: '06 · Streaming — StreamRehydrator (Live SSE Restoration)',
+          text: 'Buffers partial placeholder tokens starting with "[" split across Server-Sent Events chunks, seamlessly restoring original PII values from the encrypted vault in real time.'
+        },
+        {
+          title: '07 · FinOps — PostgreSQL SHA-256 Audit Ledger',
+          text: 'Calculates exact USD spend using Decimal arithmetic (NUMERIC(18,8)) and appends each record to a tamper-evident SHA-256 hash chain serialized via pg_advisory_xact_lock, verifiable via GET /v1/audit/verify.'
+        },
+        {
+          title: '08 · Metrics — Zero-PII JSON Logs & Prometheus /metrics',
+          text: 'Emits structured JSON access logs without prompt content and exposes Prometheus metrics tracking per-tenant traffic, latency histograms, redacted PII counts, rate-limit blocks, and circuit-breaker rejections.'
+        }
+      ];
+
+      const archNodes = document.querySelectorAll('.arch-node');
+      const archTitle = document.getElementById('arch-detail-title');
+      const archText = document.getElementById('arch-detail-text');
+
+      function selectArchStep(idx) {
+        const item = archDetails[idx];
+        if (!item) return;
+        archNodes.forEach((n, i) => {
+          const active = i === idx;
+          n.classList.toggle('active', active);
+          n.setAttribute('aria-selected', String(active));
+        });
+        archTitle.textContent = item.title;
+        archText.textContent = item.text;
+      }
+
+      archNodes.forEach((node) => {
+        const idx = Number(node.getAttribute('data-step'));
+        node.addEventListener('click', () => selectArchStep(idx));
+        node.addEventListener('mouseenter', () => selectArchStep(idx));
+      });
+
+      // 6. Clipboard Copy with Toast (iFrame-safe)
+      let toastTimer = null;
+      function showToast(message) {
+        toastMsg.textContent = message;
+        toast.classList.add('show');
+        if (toastTimer) clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove('show'), 2500);
+      }
+
+      function copyToClipboard(text, label) {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        try {
+          document.execCommand('copy');
+          showToast(label);
+        } catch (e) {
+          showToast('Please copy manually.');
+        } finally {
+          document.body.removeChild(ta);
+        }
+      }
+
+      copyBtns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const text = btn.getAttribute('data-copy');
+          const label = btn.getAttribute('data-label') || 'Copied to clipboard!';
+          if (!text) return;
+          copyToClipboard(text, label);
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
